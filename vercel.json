@@ -1,1 +1,1 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","redirects":[{"source":"/key_part/","destination":"/light_withme/key_part/","permanent":true}]}
+{"$schema":"https://openapi.vercel.sh/vercel.json","redirects":[{"source":"/key_part/","destination":"/light_withme/key_part/","permanent":true},{"source":"/key_part","destination":"/light_withme/key_part/","permanent":true}]}
