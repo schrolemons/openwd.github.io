@@ -5,6 +5,11 @@
       "source": "/key_part/",
       "destination": "/light_withme/key_part/",
       "permanent": true
+    },
+    {
+      "source": "/key_part",
+      "destination": "/light_withme/key_part/",
+      "permanent": true
     }
   ]
 }
