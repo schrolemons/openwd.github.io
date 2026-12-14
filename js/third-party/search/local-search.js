@@ -54,19 +54,22 @@ document.addEventListener('DOMContentLoaded', () => {
   input.addEventListener('input', inputEventFunction);
   window.addEventListener('search:loaded', inputEventFunction);
 
+  let opener;
   // Handle and trigger popup window
   document.querySelectorAll('.popup-trigger').forEach(element => {
     element.addEventListener('click', () => {
       document.body.classList.add('search-active');
-      // Wait for search-popup animation to complete
-      setTimeout(() => input.focus(), 500);
+      opener = element;
+      input.focus();
       if (!localSearch.isfetched) localSearch.fetchData();
     });
   });
 
   // Monitor main search box
   const onPopupClose = () => {
+    if (!document.body.classList.contains('search-active')) return;
     document.body.classList.remove('search-active');
+    opener?.focus({ preventScroll: true });
   };
 
   document.querySelector('.search-pop-overlay').addEventListener('click', event => {
@@ -83,7 +86,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if ((event.ctrlKey || event.metaKey) && event.key === 'k') {
       event.preventDefault();
       document.body.classList.add('search-active');
-      setTimeout(() => input.focus(), 500);
+      opener = document.activeElement;
+      input.focus();
       if (!localSearch.isfetched) localSearch.fetchData();
     }
   });

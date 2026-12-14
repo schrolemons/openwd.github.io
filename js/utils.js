@@ -172,15 +172,14 @@ NexT.utils = {
 
   updateActiveNav() {
     if (!Array.isArray(this.sections)) return;
-    let index = this.sections.findIndex(element => {
-      return element && element.getBoundingClientRect().top > 10;
-    });
-    if (index === -1) {
-      index = this.sections.length - 1;
-    } else if (index > 0) {
-      index--;
+    let current = -1;
+    for (const [index, element] of this.sections.entries()) {
+      if (!element || element.closest('[hidden]')) continue;
+      const top = element.getBoundingClientRect().top;
+      if (current < 0 || top <= 36) current = index;
+      if (top > 36) break;
     }
-    this.activateNavByIndex(index);
+    if (current >= 0) this.activateNavByIndex(current);
   },
 
   registerScrollPercent() {
@@ -320,14 +319,16 @@ NexT.utils = {
   registerSidebarTOC() {
     this.sections = [...document.querySelectorAll('.post-toc:not(.placeholder-toc) li a.nav-link')].map(element => {
       const target = document.getElementById(decodeURI(element.getAttribute('href')).replace('#', ''));
+      if (!target) return null;
       // TOC item animation navigate.
       element.addEventListener('click', event => {
         event.preventDefault();
-        const offset = target.getBoundingClientRect().top + window.scrollY;
+        if (target.closest('[hidden]')) return;
+        const offset = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 24);
         window.anime({
           targets  : document.scrollingElement,
-          duration : 500,
-          easing   : 'linear',
+          duration : window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320,
+          easing   : 'easeOutQuad',
           scrollTop: offset,
           complete : () => {
             history.pushState(null, document.title, element.href);

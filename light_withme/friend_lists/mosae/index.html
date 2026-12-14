@@ -1941,7 +1941,7 @@
 <div class="max-w-5xl mx-auto px-4 py-12 relative z-10">
     <header class="text-center mb-12 bounce-in">
         <div class="inline-flex items-center justify-center mb-8 relative">
-            <div id="avatar-container" class="mosae-avatar" onclick="spinAvatar()">
+            <div id="avatar-container" aria-label="切换明暗主题" class="mosae-avatar" onclick="spinAvatar()">
                 <img id="avatar-img" src="https://picbed.sch-nie.com/mosae/friendship_list/little_mosae.png" alt="墨薛的可爱形象" class="w-full h-full object-cover rounded-full">
             </div>
             <!-- 可爱的小装饰 -->
@@ -2278,10 +2278,10 @@
                         <div id="carousel-caption" class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-white/90 px-4 py-2 rounded-full border-2 border-blue-300 font-bold text-blue-700">
                             P1 - 世界观
                         </div>
-                        <button onclick="prevSlide()" class="cute-nav-btn absolute left-4 top-1/2 -translate-y-1/2">
+                        <button aria-label="上一张" onclick="prevSlide()" class="cute-nav-btn absolute left-4 top-1/2 -translate-y-1/2">
                             <i class="fa fa-chevron-left"></i>
                         </button>
-                        <button onclick="nextSlide()" class="cute-nav-btn absolute right-4 top-1/2 -translate-y-1/2">
+                        <button aria-label="下一张" onclick="nextSlide()" class="cute-nav-btn absolute right-4 top-1/2 -translate-y-1/2">
                             <i class="fa fa-chevron-right"></i>
                         </button>
                     </div>
@@ -2291,15 +2291,15 @@
                             <span class="font-bold text-blue-700" id="feed-counter">001/009</span>
                         </div>
                         <div class="flex gap-2">
-                            <button onclick="goToSlide(0)" class="carousel-dot active" data-index="0"></button>
-                            <button onclick="goToSlide(1)" class="carousel-dot" data-index="1"></button>
-                            <button onclick="goToSlide(2)" class="carousel-dot" data-index="2"></button>
-                            <button onclick="goToSlide(3)" class="carousel-dot" data-index="3"></button>
-                            <button onclick="goToSlide(4)" class="carousel-dot" data-index="4"></button>
-                            <button onclick="goToSlide(5)" class="carousel-dot" data-index="5"></button>
-                            <button onclick="goToSlide(6)" class="carousel-dot" data-index="6"></button>
-                            <button onclick="goToSlide(7)" class="carousel-dot" data-index="7"></button>
-                            <button onclick="goToSlide(8)" class="carousel-dot" data-index="8"></button>
+                            <button onclick="goToSlide(0)" aria-label="第1张" class="carousel-dot active" data-index="0"></button>
+                            <button onclick="goToSlide(1)" aria-label="第2张" class="carousel-dot" data-index="1"></button>
+                            <button onclick="goToSlide(2)" aria-label="第3张" class="carousel-dot" data-index="2"></button>
+                            <button onclick="goToSlide(3)" aria-label="第4张" class="carousel-dot" data-index="3"></button>
+                            <button onclick="goToSlide(4)" aria-label="第5张" class="carousel-dot" data-index="4"></button>
+                            <button onclick="goToSlide(5)" aria-label="第6张" class="carousel-dot" data-index="5"></button>
+                            <button onclick="goToSlide(6)" aria-label="第7张" class="carousel-dot" data-index="6"></button>
+                            <button onclick="goToSlide(7)" aria-label="第8张" class="carousel-dot" data-index="7"></button>
+                            <button onclick="goToSlide(8)" aria-label="第9张" class="carousel-dot" data-index="8"></button>
                         </div>
                     </div>
                 </div>
@@ -2353,10 +2353,11 @@
         link.setAttribute('rel', 'noopener noreferrer');
     });
 
+    const motion = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
     function createSparkles() {
         const container = document.getElementById('sparkle-bg');
         const sparkles = ['★', '☆', '✦', '✧', '♡', '✿', '❀'];
-        for (let i = 0; i < 20; i++) {
+        for (let i = 0; i < 8; i++) {
             const sparkle = document.createElement('div');
             sparkle.className = 'sparkle';
             sparkle.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
@@ -2402,7 +2403,7 @@
         container.innerHTML = `
                 <div class="image-error w-full h-full">
                     <div class="image-error-icon">🐾</div>
-                    <div class="image-error-text">图片加载中</div>
+                    <div class="image-error-text">墨薛</div>
                 </div>
             `;
     }
@@ -2411,6 +2412,7 @@
         // 头像加载错误处理
         const avatarImg = document.getElementById('avatar-img');
         if (avatarImg) {
+            if (avatarImg.complete && !avatarImg.naturalWidth) handleAvatarError();
             avatarImg.onerror = handleAvatarError;
         }
 
@@ -2425,11 +2427,12 @@
                     errorDiv.className = 'carousel-error absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-yellow-50 to-blue-50 rounded-lg';
                     errorDiv.innerHTML = `
                             <div class="text-4xl mb-2">🖼️</div>
-                            <div class="text-lg font-bold text-yellow-700">图片加载中</div>
-                            <div class="text-sm text-slate-500 mt-1">请稍候～</div>
+                            <div class="text-lg font-bold text-yellow-700">图片未能载入</div>
+                            <div class="text-sm text-slate-500 mt-1">可切换到其他图片</div>
                         `;
                     container.appendChild(errorDiv);
                 }
+                errorDiv.textContent = '图片未能载入，可切换到其他图片';
                 errorDiv.style.display = 'flex';
                 carouselImg.style.display = 'none';
             };
@@ -2470,6 +2473,7 @@
                 `;
             container.appendChild(errorDiv);
         }
+        errorDiv.textContent = '图片加载中';
         errorDiv.style.display = 'flex';
 
         // 设置新的图片源
@@ -2483,6 +2487,7 @@
         }
 
         dots.forEach((dot, index) => {
+            dot.setAttribute('aria-pressed', String(index === currentSlide));
             if (index === currentSlide) {
                 dot.classList.add('active');
             } else {
@@ -2509,27 +2514,26 @@
         resetAutoPlay();
     }
 
+    const gallery = document.querySelector('.cute-monitor');
     function resetAutoPlay() {
         clearInterval(autoPlayInterval);
-        autoPlayInterval = setInterval(nextSlide, 5000);
+        if (motion() === 'auto') return;
+        autoPlayInterval = setInterval(() => {
+            if (!document.hidden && !activeModal() && !gallery.matches(':hover,:focus-within') &&
+                gallery.getBoundingClientRect().bottom > 0 && gallery.getBoundingClientRect().top < innerHeight) nextSlide();
+        }, 6000);
     }
-
-    autoPlayInterval = setInterval(nextSlide, 5000);
-
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'ArrowLeft') {
-            prevSlide();
-        } else if (e.key === 'ArrowRight') {
-            nextSlide();
-        } else if (e.key === 'Escape') {
-            closeLightbox();
-        }
+    window.addEventListener('DOMContentLoaded', resetAutoPlay);
+    gallery.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft') prevSlide();
+        if (event.key === 'ArrowRight') nextSlide();
     });
 
     // 打字显示效果
     function startTyping() {
         const typingElement = document.getElementById('typing-content');
         const fullText = '若您阅读到这里，请在好友申请或者第一条信息中附上<span class="font-bold bg-white px-3 py-1 rounded-full border-2 border-yellow-400 mx-1">2025mosae</span>，本人会高度重视和您的交流～';
+        if (motion() === 'auto') { typingElement.innerHTML = fullText; return; }
         const parts = [
             '若您阅读到这里，请在好友申请或者第一条信息中附上',
             '<span class="font-bold bg-white px-3 py-1 rounded-full border-2 border-yellow-400 mx-1">2025mosae</span>',
@@ -2602,6 +2606,7 @@
         const lightboxImg = document.getElementById('lightbox-img');
         const lightboxCaption = document.getElementById('lightbox-caption');
         lightboxImg.src = src;
+        lightboxImg.alt = alt;
         lightboxCaption.textContent = alt;
         lightbox.classList.remove('hidden');
         lightbox.classList.add('flex');
@@ -2650,14 +2655,7 @@
         document.body.style.overflow = 'auto';
     }
 
-    // ESC键关闭弹窗
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-            closeHobbyModal();
-            closePersonalityModal();
-            closeLightbox();
-        }
-    });
+
 
     // 性格特点弹窗功能
     function openPersonalityModal(title, icon, content) {
@@ -2681,36 +2679,6 @@
         const modal = document.getElementById('personality-modal');
         modal.classList.remove('active');
         document.body.style.overflow = 'auto';
-    }
-
-    // 关闭窗口功能
-    function closeSection(id) {
-        const section = document.getElementById(id);
-        section.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-        section.style.opacity = '0';
-        section.style.transform = 'scale(0.95)';
-
-        // 隐藏对应的目录项
-        const tocIdMap = {
-            'overview-section': 'toc-overview',
-            'friendship-section': 'toc-friendship',
-            'info-section': 'toc-info',
-            'summary-section': 'toc-summary'
-        };
-        const tocItem = document.getElementById(tocIdMap[id]);
-        if (tocItem) {
-            tocItem.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-            tocItem.style.opacity = '0';
-            tocItem.style.transform = 'translateX(-10px)';
-            setTimeout(() => {
-                tocItem.style.display = 'none';
-            }, 300);
-        }
-
-        setTimeout(() => {
-            section.style.display = 'none';
-            checkAllClosed();
-        }, 300);
     }
 
     // 关闭总结（带确认）
@@ -2740,10 +2708,10 @@
         const summary = document.getElementById('summary-section');
         const warning = document.getElementById('final-warning');
 
-        const overviewClosed = overview.style.display === 'none';
-        const friendshipClosed = friendship.style.display === 'none';
-        const infoClosed = info.style.display === 'none';
-        const summaryClosed = summary.style.display === 'none';
+        const overviewClosed = overview.hidden;
+        const friendshipClosed = friendship.hidden;
+        const infoClosed = info.hidden;
+        const summaryClosed = summary.hidden;
 
         const allClosed = overviewClosed && friendshipClosed && infoClosed && summaryClosed;
 
@@ -2752,21 +2720,13 @@
         }
     }
 
-    // ESC键关闭弹窗
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-            closeHobbyModal();
-            closePersonalityModal();
-            closeConfirmModal();
-            closeLightbox();
-        }
-    });
+
 
     // 快速滚动到顶部
     function scrollToTop() {
         window.scrollTo({
             top: 0,
-            behavior: 'smooth'
+            behavior: motion()
         });
     }
 
@@ -2774,7 +2734,7 @@
     function scrollToBottom() {
         window.scrollTo({
             top: document.body.scrollHeight,
-            behavior: 'smooth'
+            behavior: motion()
         });
     }
 </script>
@@ -2813,9 +2773,9 @@
     </div>
 </div>
 
-<div id="lightbox" class="fixed inset-0 bg-yellow-100/95 z-50 hidden items-center justify-center p-4" onclick="closeLightbox()">
+<div id="lightbox" class="fixed inset-0 bg-yellow-100/95 z-50 hidden items-center justify-center p-4">
     <div class="relative max-w-4xl max-h-full">
-        <button onclick="closeLightbox()" class="absolute -top-14 right-0 text-yellow-600 hover:text-yellow-800 transition-all text-3xl bg-white rounded-full w-12 h-12 flex items-center justify-center border-3 border-yellow-400 shadow-lg">
+        <button aria-label="关闭大图" onclick="closeLightbox()" class="absolute -top-14 right-0 text-yellow-600 hover:text-yellow-800 transition-all text-3xl bg-white rounded-full w-12 h-12 flex items-center justify-center border-3 border-yellow-400 shadow-lg">
             <i class="fa fa-times"></i>
         </button>
         <div class="bg-white rounded-3xl p-4 border-4 border-yellow-300 shadow-2xl">
@@ -2838,10 +2798,11 @@
 
 <!-- 可爱侧边目录 -->
 <div class="cute-toc-container">
-    <button class="toc-button" onclick="toggleToc()" title="目录">
+    <button class="toc-button" aria-expanded="false" aria-controls="toc-panel" onclick="toggleToc()" title="目录">
         <i class="fa fa-list"></i>
     </button>
     <div class="toc-panel" id="toc-panel">
+        <button id="restore-sections" hidden>恢复全部栏目</button>
         <div class="toc-title">
             <i class="fa fa-bookmark mr-2"></i>目录
         </div>
@@ -2875,52 +2836,107 @@
 </div>
 
 <script>
-    // 目录功能
-    let tocOpen = false;
+    const toc = document.getElementById('toc-panel');
+    const tocButton = document.querySelector('.toc-button');
+    const sections = [...document.querySelectorAll('.closable-section')];
+    const tocItems = [...toc.querySelectorAll('.toc-item')];
+    const restore = document.getElementById('restore-sections');
 
-    function toggleToc() {
-        tocOpen = !tocOpen;
-        const panel = document.getElementById('toc-panel');
-        if (tocOpen) {
-            panel.classList.add('active');
-        } else {
-            panel.classList.remove('active');
-        }
+    function toggleToc(open = !toc.classList.contains('active')) {
+        toc.classList.toggle('active', open);
+        tocButton.setAttribute('aria-expanded', String(open));
+        if (open) updateToc();
     }
 
-    function scrollToSection(sectionId) {
-        const section = document.getElementById(sectionId);
-        if (section) {
-            section.scrollIntoView({ behavior: 'smooth' });
-            // 关闭目录
-            tocOpen = false;
-            document.getElementById('toc-panel').classList.remove('active');
-        }
+    function scrollToSection(id) {
+        toggleToc(false);
+        const section = document.getElementById(id);
+        section.tabIndex = -1;
+        section.focus({preventScroll:true});
+        section.scrollIntoView({behavior: motion()});
     }
 
-    // 滚动监听，高亮当前所在区域
-    window.addEventListener('scroll', function() {
-        const sections = ['overview-section', 'friendship-section', 'info-section', 'summary-section'];
-        const tocItems = document.querySelectorAll('.toc-item');
-
-        let currentSection = sections[0];
-        sections.forEach(sectionId => {
-            const section = document.getElementById(sectionId);
-            if (section) {
-                const rect = section.getBoundingClientRect();
-                if (rect.top <= 150) {
-                    currentSection = sectionId;
-                }
-            }
+    function updateToc() {
+        const visible = sections.filter(section => !section.hidden);
+        const current = visible.filter(section => section.getBoundingClientRect().top <= 150).pop() || visible[0];
+        tocItems.forEach((item,i) => {
+            item.hidden = sections[i].hidden;
+            item.classList.toggle('active', current === sections[i]);
         });
-
-        tocItems.forEach((item, index) => {
-            item.classList.remove('active');
-            if (sections[index] === currentSection) {
-                item.classList.add('active');
-            }
-        });
+        restore.hidden = sections.length === visible.length;
+    }
+    function closeSection(id) {
+        document.getElementById(id).hidden = true;
+        updateToc();
+        checkAllClosed();
+        tocButton.focus({preventScroll:true});
+    }
+    restore.onclick = () => {
+        sections.forEach(section => section.hidden = false);
+        document.getElementById('final-warning').classList.remove('active');
+        updateToc();
+        toggleToc(false);
+        tocButton.focus({preventScroll:true});
+    };
+    window.addEventListener('scroll', updateToc, {passive:true});
+    document.addEventListener('click', event => {
+        if (!event.target.closest('.cute-toc-container')) toggleToc(false);
     });
+
+    // Legacy tiles remain visually unchanged and gain native keyboard activation.
+    document.querySelectorAll('[onclick^="openHobby"],[onclick^="openPersonality"],.toc-item,#avatar-container,#carousel-img,.hobby-modal-close,.personality-modal-close').forEach(tile => {
+        tile.tabIndex = 0;
+        tile.setAttribute('role','button');
+        tile.onkeydown = event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                tile.click();
+            }
+        };
+    });
+    const overlays = [...document.querySelectorAll('#hobby-modal,#personality-modal,#lightbox,#confirm-modal')];
+    let opener;
+    const activeModal = () => overlays.find(el => el.classList.contains('active') || el.classList.contains('flex'));
+    const focusable = el => [...el.querySelectorAll('button,[tabindex="0"],a[href]')];
+    const observer = new MutationObserver(() => {
+        const modal = activeModal();
+        document.body.style.overflow = modal ? 'hidden' : '';
+        if (modal) {
+            opener = document.activeElement;
+            focusable(modal)[0]?.focus({preventScroll:true});
+        } else {
+            opener?.focus({preventScroll:true});
+            opener = null;
+        }
+    });
+    overlays.forEach(el => {
+        el.setAttribute('role','dialog');
+        el.setAttribute('aria-modal','true');
+        observer.observe(el, {attributes:true, attributeFilter:['class']});
+    });
+    document.addEventListener('keydown', event => {
+        const modal = activeModal();
+        if (event.key === 'Escape') {
+            if (modal) {
+                modal.classList.remove('active','flex');
+                if (modal.id === 'lightbox') modal.classList.add('hidden');
+            } else if (toc.classList.contains('active')) {
+                toggleToc(false);
+                tocButton.focus();
+            }
+        }
+        if (modal && event.key === 'Tab') {
+            const nodes = focusable(modal);
+            const theme = document.querySelector('.world-theme-toggle');
+            if (theme) nodes.push(theme);
+            const edge = event.shiftKey ? nodes[0] : nodes.at(-1);
+            if (document.activeElement === edge) {
+                event.preventDefault();
+                (event.shiftKey ? nodes.at(-1) : nodes[0]).focus();
+            }
+        }
+    });
+    updateToc();
 </script>
 </body>
 </html>

@@ -1,6 +1,9 @@
 (function () {
   'use strict';
   var root = document.documentElement;
+  if (window.self !== window.top && new URLSearchParams(location.search).get('view') === 'atlas') {
+    root.classList.add('atlas-reading');
+  }
   var media = window.matchMedia('(prefers-color-scheme: dark)');
   var preference = null;
   try { preference = localStorage.getItem('darkmode'); } catch (_) {}
