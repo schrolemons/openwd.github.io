@@ -64,3 +64,11 @@ test('homepage preserves original introduction, announcement and four working re
   for (const route of paths) assert.ok(fs.existsSync('public' + route + (route.endsWith('/') ? 'index.html' : '')));
   assert.match(page('.post-body script').html(), /isPopupWindow/);
 });
+
+test('Waline prefetch and the comment client use the same absolute HTTPS origin', () => {
+  const page = read('index.html');
+  const config = JSON.parse(page('script[data-name="waline"]').text());
+  const origin = new URL(config.serverURL).origin;
+  assert.equal(origin, 'https://remark.sch-nie.com');
+  assert.ok(page('link[rel="dns-prefetch"]').toArray().some(el => page(el).attr('href') === origin));
+});

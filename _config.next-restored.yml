@@ -396,7 +396,7 @@ feed:
   template: null
 waline:
   enable: true
-  serverURL: remark.sch-nie.com
+  serverURL: https://remark.sch-nie.com
   avatar: mm
   meta:
     - nick
