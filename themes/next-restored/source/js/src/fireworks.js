@@ -95,7 +95,7 @@ function debounce(e, t) {
     }
 }
 var canvasEl = document.querySelector(".fireworks");
-if (canvasEl) {
+if (canvasEl && window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var ctx = canvasEl.getContext("2d"),
         numberOfParticules = 30,
         pointerX = 0,

@@ -11,8 +11,7 @@
   </noscript>
 </head>
 <body itemscope itemtype="http://schema.org/WebPage"{% if theme.motion.enable %} class="use-motion"{% endif %}>
-  <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.5.1/jquery.js"></script>
-  <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+  {{ world_vendor('welcome') }}
   <div class="headband"></div>
 
   <main class="main">
@@ -32,8 +31,6 @@
     </div>
   </main>
   <canvas class="fireworks" style="position: fixed;left: 0;top: 0;z-index: 1; pointer-events: none;" ></canvas>
-  <script type="text/javascript" src="//cdn.bootcss.com/animejs/2.2.0/anime.min.js"></script>
-  <script type="text/javascript" src="/js/src/fireworks.js"></script>
   <footer class="footer">
 
     <div class="footer-inner">
@@ -44,6 +41,7 @@
   {{ partial('_partials/widgets.njk', {}, {cache: theme.cache.enable}) }}
 
   {{ partial('_scripts/index.njk', {}, {cache: theme.cache.enable}) }}
+  {{ next_js('src/fireworks.js') }}
   {{ partial('_third-party/index.njk', {}, {cache: theme.cache.enable}) }}
   {{ partial('_third-party/statistics/index.njk', {}, {cache: theme.cache.enable}) }}
 

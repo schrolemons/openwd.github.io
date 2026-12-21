@@ -22,6 +22,13 @@ HTMLElement.prototype.wrap = function(wrapper) {
 })();
 
 NexT.utils = {
+  scrollToPosition(options) {
+    if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return window.anime(options);
+    }
+    options.targets.scrollTop = options.scrollTop;
+    options.complete?.();
+  },
 
   registerExtURL() {
     document.querySelectorAll('span.exturl').forEach(element => {
@@ -206,7 +213,7 @@ NexT.utils = {
     updateScrollPercent();
 
     backToTop && backToTop.addEventListener('click', () => {
-      window.anime({
+      NexT.utils.scrollToPosition({
         targets  : document.scrollingElement,
         duration : 500,
         easing   : 'linear',
@@ -271,7 +278,7 @@ NexT.utils = {
         }, 1000);
         if (!CONFIG.stickytabs) return;
         const offset = nav.parentNode.getBoundingClientRect().top + window.scrollY + 10;
-        window.anime({
+        NexT.utils.scrollToPosition({
           targets  : document.scrollingElement,
           duration : 500,
           easing   : 'linear',
@@ -324,7 +331,7 @@ NexT.utils = {
       element.addEventListener('click', event => {
         event.preventDefault();
         const offset = target.getBoundingClientRect().top + window.scrollY;
-        window.anime({
+        NexT.utils.scrollToPosition({
           targets  : document.scrollingElement,
           duration : 500,
           easing   : 'linear',
@@ -380,7 +387,7 @@ NexT.utils = {
     // Scrolling to center active TOC element if TOC content is taller then viewport.
     const tocElement = document.querySelector(CONFIG.scheme === 'Pisces' || CONFIG.scheme === 'Gemini' ? '.sidebar-panel-container' : '.sidebar');
     if (!document.querySelector('.sidebar-toc-active')) return;
-    window.anime({
+    NexT.utils.scrollToPosition({
       targets  : tocElement,
       duration : 200,
       easing   : 'linear',

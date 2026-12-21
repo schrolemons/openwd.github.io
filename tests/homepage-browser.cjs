@@ -10,6 +10,9 @@ fs.mkdirSync(output, { recursive: true });
   const browser = await chromium.launch({ headless: true, executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
   try {
     const context = await browser.newContext();
+    const localOnly = route => new URL(route.request().url()).origin === new URL(base).origin
+      ? route.continue() : route.abort();
+    if (process.env.TEST_LOCAL_ONLY) await context.route('**/*', localOnly);
     const page = await context.newPage();
     await page.goto(base, { waitUntil: 'domcontentloaded' });
     const welcome = page.locator('.swal-modal');
@@ -34,6 +37,7 @@ fs.mkdirSync(output, { recursive: true });
         const block = document.querySelector('.post-block');
         return block.classList.contains('animated') && Number(getComputedStyle(block).opacity) > .99;
       });
+      await page.locator('.post-body').waitFor({ state: 'visible' });
       await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('.home-hero p')).opacity) > .99);
       await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
       await page.waitForFunction(() => Number(document.querySelector('.home-mail-scene').dataset.progress) === 0);
@@ -101,6 +105,19 @@ fs.mkdirSync(output, { recursive: true });
     }
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.goto(base, { waitUntil: 'domcontentloaded' });
+    for (const [i, heading] of ['动态公告', '最近更新', '网站介绍', '导引'].entries()) {
+      const link = page.locator('.home-envelope-peeks a').nth(i);
+      assert.equal(await link.getAttribute('href'), '#' + heading);
+      if (i % 2) await link.press('Enter');
+      else await link.click();
+      await page.waitForFunction(id => document.activeElement.id === id, heading);
+      assert.ok(await page.locator(':target').evaluate(node => {
+        const rect = node.getBoundingClientRect();
+        return !node.closest('[inert]') && rect.top >= 0 && rect.bottom <= innerHeight;
+      }));
+      await page.goBack();
+      await page.waitForFunction(() => document.querySelector('.home-mail-scene').dataset.progress === '0.00000');
+    }
     const primary = page.locator('.home-hero-actions a').first();
     await primary.hover();
     await page.waitForFunction(() => getComputedStyle(document.querySelector('.home-hero-actions a')).boxShadow !== 'none');
@@ -135,6 +152,7 @@ fs.mkdirSync(output, { recursive: true });
     assert.ok(await page.locator('.home-introduction').evaluate(node => !node.inert));
     assert.equal(await page.locator('.world-home').evaluate(node => node.classList.contains('is-scroll-letter')), false);
     const plain = await browser.newContext({ javaScriptEnabled: false });
+    if (process.env.TEST_LOCAL_ONLY) await plain.route('**/*', localOnly);
     const plainPage = await plain.newPage();
     await plainPage.goto(base, { waitUntil: 'domcontentloaded' });
     assert.equal(await plainPage.locator('.home-announcement, .home-recent-updates, .home-introduction, .home-navigation').count(), 4);

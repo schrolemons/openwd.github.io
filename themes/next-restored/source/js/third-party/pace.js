@@ -1,7 +1,7 @@
 /* global Pace */
 
-Pace.options.restartOnPushState = false;
+if (window.Pace) Pace.options.restartOnPushState = false;
 
 document.addEventListener('pjax:send', () => {
-  Pace.restart();
+  window.Pace?.restart();
 });

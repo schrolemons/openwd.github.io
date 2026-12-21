@@ -14,7 +14,8 @@ NexT.boot.registerEvents = function() {
     const siteNav = document.querySelector('.site-nav');
     if (!siteNav) return;
     siteNav.style.setProperty('--scroll-height', siteNav.scrollHeight + 'px');
-    document.body.classList.toggle('site-nav-on');
+    const expanded = document.body.classList.toggle('site-nav-on');
+    event.currentTarget.setAttribute('aria-expanded', String(expanded));
   });
 
   document.querySelectorAll('.sidebar-nav li').forEach((element, index) => {
@@ -46,7 +47,10 @@ NexT.boot.refresh = function() {
   CONFIG.mediumzoom && window.mediumZoom('.post-body :not(a) > img, .post-body > img', {
     background: 'var(--content-bg-color)'
   });
-  CONFIG.lazyload && window.lozad('.post-body img').observe();
+  if (CONFIG.lazyload) {
+    if (window.lozad) window.lozad('.post-body img').observe();
+    else document.querySelectorAll('.post-body img[data-src]').forEach(img => { img.src = img.dataset.src; });
+  }
   CONFIG.pangu && window.pangu.spacingPage();
 
   CONFIG.exturl && NexT.utils.registerExtURL();
@@ -62,19 +66,27 @@ NexT.boot.refresh = function() {
 
 NexT.boot.motion = function() {
   // Define Motion Sequence & Bootstrap Motion.
-  if (CONFIG.motion.enable) {
+  if (CONFIG.motion.enable && window.anime?.timeline && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     NexT.motion.integrator
       .add(NexT.motion.middleWares.header)
       .add(NexT.motion.middleWares.sidebar)
       .add(NexT.motion.middleWares.postList)
       .add(NexT.motion.middleWares.footer)
       .bootstrap();
+  } else {
+    document.body.classList.remove('use-motion');
   }
   NexT.utils.updateSidebarPosition();
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-  NexT.boot.registerEvents();
-  NexT.boot.refresh();
-  NexT.boot.motion();
+  try {
+    NexT.boot.registerEvents();
+    NexT.boot.refresh();
+    NexT.boot.motion();
+  } catch (error) {
+    // The theme initially hides content until the entrance animation runs.
+    document.body.classList.remove('use-motion');
+    throw error;
+  }
 });

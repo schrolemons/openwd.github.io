@@ -4,6 +4,7 @@
   if (!home) return;
   const sheets = [...home.children].filter(node => !node.matches('.home-hero'));
   const opener = home.querySelector('.home-envelope-open');
+  const index = home.querySelector('.home-envelope-peeks');
   const scene = document.createElement('div');
   scene.className = 'home-mail-scene';
   home.before(scene);
@@ -39,6 +40,7 @@
     if (value === lastProgress) return;
     lastProgress = value;
     home.style.setProperty('--letter-progress', value);
+    index.inert = progress >= .2;
     scene.dataset.progress = value;
     const expanded = progress >= 1;
     home.classList.toggle('is-letter-expanded', expanded);
@@ -68,7 +70,7 @@
     const stickyTop = Math.max(0, Math.min(12, top));
     const firstTop = sheets[0].offsetTop;
     const margin = parseFloat(getComputedStyle(sheets[0]).marginTop);
-    const lift = margin + parseFloat(getComputedStyle(home.querySelector('.home-envelope-peeks')).height);
+    const lift = margin + parseFloat(getComputedStyle(index).height);
     const distance = Math.round(Math.max(160, Math.min(320, innerHeight * .32)));
     sheets.forEach(sheet => sheet.style.setProperty('--letter-shift', `${-(sheet.offsetTop - firstTop + lift)}px`));
     home.style.setProperty('--envelope-top', `${stickyTop}px`);
@@ -83,7 +85,25 @@
   const scheduleMeasure = () => { if (!measurement) measurement = requestAnimationFrame(measure); };
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', scheduleMeasure, { passive: true });
-  addEventListener('hashchange', scheduleMeasure);
+  addEventListener('hashchange', event => {
+    // Back may restore a scroll position measured with unfolded sheets.
+    if (!location.hash && !reducedMotion.matches) {
+      const shortcut = [...index.querySelectorAll('a')].find(link => link.href === event.oldURL);
+      if (shortcut) {
+        scrollTo({ top: 0, behavior: 'instant' });
+        measure();
+        shortcut.focus({ preventScroll: true });
+        return;
+      }
+    }
+    // The target may initially be inside a folded (inert, translated) sheet.
+    measure();
+    const target = document.querySelector(':target');
+    if (!target || !sheets.some(sheet => sheet.contains(target))) return;
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView();
+  });
   reducedMotion.addEventListener('change', scheduleMeasure);
   new ResizeObserver(() => {
     const size = `${home.offsetWidth}:${home.offsetHeight}:${innerHeight}`;

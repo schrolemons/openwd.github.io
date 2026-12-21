@@ -4,16 +4,28 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
 const base = process.env.TEST_URL || 'http://localhost:4000';
-const output = path.resolve('.repair-backups/20261003/home-refinement');
+const output = path.resolve(process.env.HOME_PREVIEW_OUTPUT || '.repair-backups/20261003/home-refinement');
 fs.mkdirSync(output, { recursive: true });
 (async () => {
   const browser = await chromium.launch({ headless: true, executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
   try {
     const context = await browser.newContext();
+    if (process.env.TEST_LOCAL_ONLY) {
+      await context.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin
+        ? route.continue() : route.abort());
+      // The plan's authored link is absolute. Keep its URL and use the local build.
+      await context.route('https://world.sch-nie.com/light_withme/operator', route =>
+        route.fulfill({ path: path.resolve('public/light_withme/operator/index.html') }));
+    }
     await context.addInitScript(() => sessionStorage.setItem('isPopupWindow', '1'));
     const page = await context.newPage();
     const visit = async route => {
       assert.equal((await page.goto(`${base}/${route}`, { waitUntil: 'domcontentloaded' })).status(), 200);
+      if (await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        assert.equal(await page.evaluate(() => document.body.classList.contains('use-motion')), false);
+        await page.locator('.post-block').first().waitFor({ state: 'visible' });
+        return;
+      }
       await page.waitForFunction(() => {
         const block = document.querySelector('.post-block');
         return block.classList.contains('animated') && Number(getComputedStyle(block).opacity) > .99;

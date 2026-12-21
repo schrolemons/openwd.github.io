@@ -1,6 +1,11 @@
 // Homepage identity: pure gold as the sole accent, with neutral surfaces.
 body:has(.world-home)
   background-color: #080808
+  .sidebar-toggle, .back-to-top, .back-to-top.back-to-top-on, .world-theme-toggle
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px))
+  @media (max-width: 991px)
+    .back-to-top
+      left: calc(50% - 20px)
 
 .world-home-page.main-inner
   opacity: 1
@@ -110,7 +115,7 @@ body:has(.world-home)
     animation: home-orbit-drift 8s ease-in-out infinite alternate
 
   .home-hero-actions
-    gap: 14px 26px
+    gap: 14px 18px
     margin-top: 28px
 
     a
@@ -121,7 +126,7 @@ body:has(.world-home)
         transition: transform .18s
 
     a:first-child
-      padding: 11px 20px
+      padding: 12px 19px
       border-radius: 4px
       background: var(--world-gold)
       color: #111
@@ -141,7 +146,7 @@ body:has(.world-home)
 
     a:last-child
       color: #f0f0f0
-      padding: 8px 10px
+      padding: 11px 15px
       border-radius: 4px
 
       span
@@ -387,12 +392,15 @@ body:has(.world-home)
         font-size: 14px
 
     .home-hero-actions
-      gap: 14px 20px
+      gap: 10px
       font-size: 13px
 
-      a:first-child
-        gap: 18px
-        padding: 10px 15px
+      a:first-child, a:last-child
+        gap: 8px
+        padding: 10px
+        min-height: 44px
+        span
+          margin-left: 0
 
     .home-motif
       right: 24px

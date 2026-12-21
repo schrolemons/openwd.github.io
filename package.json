@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@waline/hexo-next": "^3.0.1",
+    "animejs": "3.2.1",
     "hexo": "^7.3.0",
     "hexo-abbrlink": "^2.2.1",
     "hexo-browsersync": "^0.3.0",
@@ -40,6 +41,7 @@
     "hexo-theme-next": "^8.22.0",
     "hexo-theme-yun": "^1.10.11",
     "hexo-word-counter": "^0.2.0",
+    "lozad": "1.16.0",
     "sweetalert": "^2.1.2"
   }
 }

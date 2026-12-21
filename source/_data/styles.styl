@@ -16,6 +16,30 @@
 body
   background: url('/images/background.jpg') center / cover fixed no-repeat #080808
 
+@media (min-width: 992px)
+  .main .main-menu
+    margin: 12px
+    padding: 0
+  .main-menu .menu-item a
+    padding: 8px 14px
+    border-radius: 4px
+    font-size: 14px
+    letter-spacing: .05em
+    .fa
+      color: var(--world-muted)
+      margin-right: 12px
+    &.menu-item-active
+      color: var(--world-ink)
+      background: var(--world-selected)
+      box-shadow: inset 2px 0 var(--world-gold)
+      font-weight: 600
+      &::after
+        display: none
+  .main-menu .menu-item-search
+    margin-top: 8px
+    padding-top: 8px
+    border-top: 1px solid var(--world-edge)
+
 .main-inner, .content-wrap, .sidebar, .popup
   opacity: 1
 
@@ -31,6 +55,25 @@ body
 .site-brand-container
   background: #171717
   color: #f5f5f5
+
+.main-menu .menu-item-search .popup-trigger::after
+  content: 'Ctrl K'
+  position: absolute
+  right: 10px
+  top: 50%
+  transform: translateY(-50%)
+  font: 11px/1.7 var(--world-code-font)
+  color: var(--world-muted)
+  padding: 0 6px
+  border: 1px solid var(--world-edge)
+  border-radius: 4px
+
+@media (max-width: 991px)
+  .main .main-menu .menu-item a
+    line-height: 44px
+    padding-block: 0
+    font-size: 14px
+
 .site-description, .site-author-name, .sidebar-nav li, .links-of-author a, .links-of-recent-posts a
   color: var(--world-ink)
 .site-state-item-name, .site-description

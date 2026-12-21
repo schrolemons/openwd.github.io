@@ -6,6 +6,7 @@ const crypto = require('node:crypto');
 const { sourceMetadata, categoryList, copyrightEnabled } = require('../lib/site-presentation.cjs');
 const styleDirectory=path.join(hexo.source_dir,'_data');
 const assets=fs.readdirSync(styleDirectory).filter(name=>name.endsWith('.styl')).sort().map(name=>path.join(styleDirectory,name));
+assets.push(path.join(hexo.base_dir, 'themes/next-restored/source/js/home-letter.js'));
 assets.push(path.join(hexo.base_dir,'themes/next-restored/source/css/main.styl'),path.join(hexo.base_dir,'themes/next-restored/source/js/directory-interactions.js'),path.join(hexo.source_dir,'js/world-theme.js'),path.join(hexo.source_dir,'js/world-content-ui.js'));
 const assetVersion=crypto.createHash('sha256').update(assets.map(file=>fs.readFileSync(file,'utf8')).join('\n')).digest('hex').slice(0,12);
 hexo.extend.helper.register('world_ui_version',()=>assetVersion);

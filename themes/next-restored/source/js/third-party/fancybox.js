@@ -1,6 +1,7 @@
 /* global Fancybox */
 
 document.addEventListener('page:loaded', () => {
+  if (!window.Fancybox) return;
 
   /**
    * Wrap images with fancybox.
