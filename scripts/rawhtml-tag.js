@@ -34,8 +34,8 @@ function buildContainer(opts, content) {
   var expandJS;
   var iframeHTML;
   if (src) {
-    expandJS = 'window.open(\'' + src + '\',\'_blank\')';
-    iframeHTML = '<iframe id="' + id + '" class="rawhtml-tag-frame" src="' + src + '" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" style="width:' + width + ';height:' + height + ';min-height:' + minHeight + ';border:none;display:block;"></iframe>';
+    expandJS = "window.open(this.closest('.rawhtml-wrapper').querySelector('iframe').src,'_blank','noopener')";
+    iframeHTML = '<iframe id="' + id + '" class="rawhtml-tag-frame" src="' + escapeSrcdoc(src) + '" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" style="width:' + width + ';height:' + height + ';min-height:' + minHeight + ';border:none;display:block;"></iframe>';
   } else {
     var escaped = escapeSrcdoc(content);
     var b64 = Buffer.from(content, 'utf8').toString('base64');
@@ -63,41 +63,40 @@ function buildContainer(opts, content) {
   return out;
 }
 
-var blockRegex = /\{%\s*rawhtml\s+([\s\S]+?)\s*%}([\s\S]*?)\{%\s*endrawhtml\s*%}/g;
-var codeFenceRegex = /```[\s\S]*?```/g;
+// Scan in document order. Markdown examples take precedence over tags, but
+// backticks inside an already-open HTML block belong to its original body.
+// Fences start at a line boundary and close with at least as many
+// matching markers. Inline code instead needs an exact backtick run.
+var fence = /^ {0,3}(```+|~{3,})[^\r\n]*(?:\r?\n|$)/;
+var inline = /(?<!`)(`+)(?!`)[\s\S]*?(?<!`)\2(?!`)/;
+var rawBlock = /\{%\s*rawhtml(?=\s|%})((?:(?!%})[\s\S])*)%}([\s\S]*?)\{%\s*endrawhtml\s*%}/;
+var tokens = [fence.source, inline.source, rawBlock.source].join('|');
 var PLACEHOLDER_PREFIX = '<!--RAWH-TAG-PH-';
 
 hexo.extend.filter.register('before_post_render', function(data) {
-  var blocks = [];
-  var idx = 0;
-
   var content = data.content;
+  if (!content || content.indexOf('rawhtml') === -1) return data;
 
-  if (!content || content.indexOf('{% rawhtml') === -1) {
-    return data;
+  var blocks = [];
+  var scanner = new RegExp(tokens, 'gm');
+  var parts = [], offset = 0, match;
+  while ((match = scanner.exec(content))) {
+    if (match[1]) {
+      var marker = match[1];
+      var close = new RegExp('^ {0,3}' + marker[0] + '{' + marker.length + ',}[ \\t]*\\r?$', 'gm');
+      close.lastIndex = scanner.lastIndex;
+      if (!close.exec(content)) break;
+      scanner.lastIndex = close.lastIndex;
+    } else if (!match[2]) {
+      parts.push(content.slice(offset, match.index), PLACEHOLDER_PREFIX + blocks.length + '-->');
+      blocks.push({ opts: parseArgs(match[3]), body: match[4] });
+      offset = scanner.lastIndex;
+    }
   }
 
-  var codeFences = [];
-  content = content.replace(codeFenceRegex, function(match) {
-    var ph = '<!--RAWH-CODE-' + codeFences.length + '-->';
-    codeFences.push(match);
-    return ph;
-  });
-
-  content = content.replace(blockRegex, function(match, argsStr, body) {
-    var opts = parseArgs(argsStr);
-    var ph = PLACEHOLDER_PREFIX + (idx++) + '-->';
-    blocks.push({ opts: opts, body: body });
-    return ph;
-  });
-
-  for (var ci = 0; ci < codeFences.length; ci++) {
-    content = content.replace('<!--RAWH-CODE-' + ci + '-->', codeFences[ci]);
-  }
-
-  if (idx > 0) {
+  if (blocks.length) {
     data._rawhtmlTagBlocks = blocks;
-    data.content = content;
+    data.content = parts.join('') + content.slice(offset);
   }
 
   return data;
