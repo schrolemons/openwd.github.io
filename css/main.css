@@ -3772,13 +3772,26 @@ summary,
   margin: 0;
 }
 .content-directory .directory-header {
+  display: flex;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 6px 16px;
   background: var(--world-paper);
   border: 1px solid var(--world-edge);
   border-radius: 8px;
-  padding: 28px 32px;
+  padding: 18px var(--world-gutter);
   position: relative;
-  margin-bottom: 22px;
+  margin-bottom: 18px;
   box-shadow: var(--world-shadow);
+}
+.content-directory .directory-header > h1,
+.content-directory .directory-header > p,
+.content-directory .directory-header > .directory-stats,
+.content-directory .directory-header > .world-meta {
+  flex-basis: 100%;
+  margin: 0;
 }
 .content-directory .directory-header::after {
   content: '';
@@ -3795,14 +3808,13 @@ summary,
   color: var(--directory-accent);
   font-size: 11px;
   letter-spacing: 0.18em;
-  margin-bottom: 10px;
+  margin: 0;
 }
 .content-directory .directory-header h1 {
   display: flex;
   align-items: baseline;
   gap: 12px;
   font-size: 30px;
-  margin-bottom: 12px;
 }
 .content-directory .directory-header h1::before {
   display: inline-block;
@@ -3826,7 +3838,7 @@ summary,
   align-items: baseline;
   color: var(--directory-muted);
   font-size: 12px;
-  margin-top: 16px;
+  margin-top: 2px;
 }
 .content-directory .directory-stats b {
   color: var(--directory-accent);
@@ -3844,10 +3856,10 @@ summary,
   flex-wrap: wrap;
   justify-content: center;
   justify-content: flex-start;
-  gap: 6px 10px;
+  gap: 2px 8px;
   font-size: 12px;
   color: var(--directory-muted);
-  margin-bottom: 24px;
+  margin-right: auto;
 }
 .content-directory .directory-breadcrumb [aria-current] {
   color: var(--directory-accent);
@@ -3988,8 +4000,9 @@ summary,
   padding: 11px 0;
   border-bottom: 1px solid var(--world-edge);
 }
-.content-directory > .directory-entries {
-  padding: 24px 26px;
+.content-directory > .directory-entries,
+.content-directory > .directory-tag-articles {
+  padding: 20px var(--world-gutter);
   border: 1px solid var(--world-edge);
   border-radius: 8px;
   background: var(--world-paper);
@@ -4447,6 +4460,7 @@ summary,
 }
 .content-directory .directory-tag-article:last-child {
   border-bottom: 0;
+  padding-bottom: 0;
 }
 .content-directory .directory-tag-number {
   font: 13px/1.8 Consolas, monospace;
@@ -4834,7 +4848,10 @@ summary,
     padding: 0;
   }
   .content-directory .directory-header {
-    padding: 22px 18px;
+    padding: 16px var(--world-gutter);
+  }
+  .content-directory .directory-header .directory-breadcrumb + .directory-eyebrow {
+    display: none;
   }
   .content-directory .directory-header h1 {
     font-size: 27px;
@@ -5835,7 +5852,7 @@ summary,
   margin-right: auto;
   text-align: left;
   margin-bottom: var(--world-block-gap);
-  padding: 26px var(--world-gutter);
+  padding: 18px var(--world-gutter);
   background: var(--world-paper);
   border: 1px solid var(--world-edge);
   border-top: 2px solid var(--world-gold);
@@ -5989,7 +6006,7 @@ summary,
     --reading-size: 16px;
   }
   .reading-document .post-header {
-    padding: 21px var(--world-gutter);
+    padding: 16px var(--world-gutter);
   }
   .reading-document .post-title {
     font-size: 24px;
@@ -6040,34 +6057,42 @@ summary,
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.reading-document .post-header:has(+ .folder-navigation) {
+.reading-document .post-header:has(+ nav.content-directory) {
   margin-bottom: 0;
+  padding-bottom: 12px;
   border-bottom: none;
   border-radius: var(--world-radius) var(--world-radius) 0 0;
 }
-.reading-document .post-header + .content-directory.folder-navigation {
+.reading-document .post-header + nav.content-directory {
   border: 1px solid var(--world-edge);
   border-radius: 0 0 var(--world-radius) var(--world-radius);
-  padding: 16px 32px;
+  padding: 10px var(--world-gutter) 12px;
+  margin: 0 0 var(--world-block-gap);
   background: var(--world-paper);
 }
-.reading-document .post-header + .content-directory.folder-navigation .folder-navigation-heading {
-  margin-bottom: 8px;
+.reading-document .post-header + nav.content-directory .folder-navigation-heading {
+  margin: 0;
 }
-.reading-document .post-header + .content-directory.folder-navigation .folder-navigation-heading a:hover {
+.reading-document .post-header + nav.content-directory .folder-navigation-heading a:hover,
+.reading-document .post-header + nav.content-directory .folder-navigation-heading a:focus-visible {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.reading-document .post-header + .content-directory.folder-navigation .folder-article-link {
+.reading-document .post-header + nav.content-directory .folder-navigation-heading [aria-current] {
+  color: var(--world-ink);
+}
+.reading-document .post-header + nav.content-directory .folder-navigation-links {
+  margin-top: 8px;
+  gap: 6px 8px;
+}
+.reading-document .post-header + nav.content-directory .folder-article-link {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 5px 10px;
   border-radius: 4px;
 }
-.reading-document .post-header + .content-directory.folder-navigation .folder-article-link[aria-current] {
+.reading-document .post-header + nav.content-directory .folder-article-link[aria-current] {
   background: var(--directory-soft);
-}
-@media (max-width: 767px) {
-  .reading-document .post-header + .content-directory.folder-navigation {
-    padding: 14px var(--world-gutter);
-  }
 }
 .post-body .plate-mount {
   --mat: clamp(10px, 1.35vw, 20px);
@@ -6238,14 +6263,6 @@ summary,
   color: var(--world-ink);
   font-size: 22px;
 }
-.post-body .world-layout-plan:not(.world-module-hero) .world-plan-wish,
-.post-body .world-layout-plan:not(.world-module-hero) .world-participation-step {
-  margin-top: 18px;
-  padding: 16px 18px;
-  border-left: 2px solid var(--world-gold);
-  border-radius: 0 6px 6px 0;
-  background: var(--world-soft);
-}
 .post-body .world-layout-plan:not(.world-module-hero) .world-status-line,
 .post-body .world-layout-plan:not(.world-module-hero) .world-welcome-line {
   display: inline-block;
@@ -6262,6 +6279,13 @@ summary,
 .post-body .world-layout-plan {
   --plan-accent: var(--tone-cyan);
   --plan-wash: color-mix(in srgb, var(--plan-accent) 7%, var(--world-paper));
+}
+.post-body .world-layout-plan.world-plan-logo > blockquote.world-emphasis-quote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--world-ink);
 }
 .post-body .world-layout-plan .world-step-source-index,
 .post-body .world-layout-plan .world-module-delimiter {
@@ -6312,7 +6336,7 @@ summary,
   padding: 18px;
   border: 1px solid var(--world-edge);
   border-radius: 8px;
-  background: var(--world-paper);
+  background: var(--world-surface);
   font-size: 14px;
   line-height: 1.85;
 }
@@ -6326,6 +6350,7 @@ summary,
 }
 .post-body .world-layout-plan .world-plan-wish.world-paragraph-line,
 .post-body .world-layout-plan .world-plan-wish.world-natural-paragraph {
+  margin-top: 18px;
   padding: 20px 24px;
   border: 1px solid color-mix(in srgb, var(--plan-accent) 24%, var(--world-edge));
   border-radius: 8px;
@@ -6333,61 +6358,37 @@ summary,
   font-size: 15px;
   line-height: 2;
 }
-.post-body .world-layout-plan .world-plan-task.world-paragraph-line,
-.post-body .world-layout-plan .world-plan-task.world-natural-paragraph {
+.post-body .world-layout-plan .world-plan-card.world-ui-copy {
   position: relative;
-  margin: 18px 0 0;
-  padding: 22px 24px 22px 70px;
+  text-indent: 0;
+  margin: 14px 0 0;
+  padding: 18px 22px 18px 64px;
   border: 1px solid var(--world-edge);
   border-radius: 8px;
   background: var(--world-paper);
 }
-.post-body .world-layout-plan .world-plan-task.world-paragraph-line::before,
-.post-body .world-layout-plan .world-plan-task.world-natural-paragraph::before {
-  content: attr(data-sequence);
+.post-body .world-layout-plan .world-plan-card.world-ui-copy::before {
   position: absolute;
-  top: 25px;
-  left: 22px;
+  top: 20px;
+  left: 18px;
   color: var(--plan-accent);
   font: 24px/1.2 Georgia, serif;
   text-indent: 0;
 }
-.post-body .world-layout-plan .world-plan-task.world-paragraph-line strong,
-.post-body .world-layout-plan .world-plan-task.world-natural-paragraph strong {
+.post-body .world-layout-plan .world-plan-task::before {
+  content: attr(data-sequence);
+}
+.post-body .world-layout-plan .world-plan-task strong {
   color: var(--plan-accent);
+}
+.post-body .world-layout-plan .world-participation-step::before {
+  content: attr(data-step);
 }
 .post-body .world-layout-plan .world-status-line.world-ui-copy,
 .post-body .world-layout-plan .world-welcome-line.world-ui-copy {
   color: var(--plan-accent);
   background: var(--plan-wash);
   border-color: color-mix(in srgb, var(--plan-accent) 22%, var(--world-edge));
-}
-.post-body .world-layout-plan .world-participation-step.world-paragraph-line,
-.post-body .world-layout-plan .world-participation-step.world-natural-paragraph {
-  position: relative;
-  padding: 24px 24px 24px 70px;
-  border: 1px solid var(--world-edge);
-  border-radius: 8px;
-  background: var(--world-paper);
-}
-.post-body .world-layout-plan .world-participation-step.world-paragraph-line::before,
-.post-body .world-layout-plan .world-participation-step.world-natural-paragraph::before {
-  content: attr(data-step);
-  position: absolute;
-  top: 28px;
-  left: 22px;
-  color: var(--plan-accent);
-  font: 24px/1.2 Georgia, serif;
-  text-indent: 0;
-}
-.post-body .world-layout-plan .world-participation-step.world-paragraph-line + .world-paragraph-break + .world-participation-step::after,
-.post-body .world-layout-plan .world-participation-step.world-natural-paragraph + .world-paragraph-break + .world-participation-step::after {
-  content: '';
-  position: absolute;
-  left: 34px;
-  top: -19px;
-  height: 18px;
-  border-left: 1px solid var(--plan-accent);
 }
 .post-body .world-layout-plan .world-plan-action {
   color: var(--world-link);
@@ -6582,7 +6583,7 @@ summary,
   font-size: 20px;
   font-weight: 600;
 }
-.post-body .world-module-resource .world-resource-copy blockquote {
+.post-body .world-module-resource .world-resource-copy blockquote.world-emphasis-quote {
   padding: 0;
   margin: 0;
   border: 0;
@@ -6590,16 +6591,14 @@ summary,
   color: var(--world-muted);
   font-size: 14px;
 }
-.post-body .world-module-resource .world-resource-copy blockquote p {
+.post-body .world-module-resource .world-resource-copy blockquote.world-emphasis-quote p,
+.post-body .world-module-resource .world-resource-copy blockquote.world-emphasis-quote .world-paragraph-line {
+  text-align: left;
   margin: 0;
   text-indent: 0;
 }
-.post-body .world-module-resource .world-resource-copy blockquote .world-paragraph-line {
-  text-indent: 0;
-  color: var(--world-muted);
-}
-.post-body .world-module-resource .world-resource-copy blockquote br:last-child,
-.post-body .world-module-resource .world-resource-copy blockquote .world-paragraph-line:empty {
+.post-body .world-module-resource .world-resource-copy blockquote.world-emphasis-quote br:last-child,
+.post-body .world-module-resource .world-resource-copy blockquote.world-emphasis-quote .world-paragraph-line:empty {
   display: none;
 }
 .post-body .world-module-resource .world-resource-action {
@@ -6750,24 +6749,12 @@ summary,
     left: 16px;
     font-size: 26px;
   }
-  .post-body .world-layout-plan .world-plan-task.world-paragraph-line,
-  .post-body .world-layout-plan .world-plan-task.world-natural-paragraph,
-  .post-body .world-layout-plan .world-participation-step.world-paragraph-line,
-  .post-body .world-layout-plan .world-participation-step.world-natural-paragraph {
+  .post-body .world-layout-plan .world-plan-card.world-ui-copy {
     padding: 58px 18px 18px;
   }
-  .post-body .world-layout-plan .world-plan-task.world-paragraph-line::before,
-  .post-body .world-layout-plan .world-plan-task.world-natural-paragraph::before,
-  .post-body .world-layout-plan .world-participation-step.world-paragraph-line::before,
-  .post-body .world-layout-plan .world-participation-step.world-natural-paragraph::before {
+  .post-body .world-layout-plan .world-plan-card.world-ui-copy::before {
     top: 18px;
     left: 18px;
-  }
-  .post-body .world-layout-plan .world-plan-task.world-paragraph-line::after,
-  .post-body .world-layout-plan .world-plan-task.world-natural-paragraph::after,
-  .post-body .world-layout-plan .world-participation-step.world-paragraph-line::after,
-  .post-body .world-layout-plan .world-participation-step.world-natural-paragraph::after {
-    left: 28px;
   }
   .post-body .world-layout-plan .world-plan-wish.world-paragraph-line,
   .post-body .world-layout-plan .world-plan-wish.world-natural-paragraph {
@@ -8516,6 +8503,17 @@ body:has(.world-home) .sidebar-tag-heading > a {
 .post-body,
 .world-standalone .menu-article-body {
   --prose-accent: var(--world-link-hover);
+  --quote-accent: var(--world-muted);
+}
+.post-body .world-content-section,
+.world-standalone .menu-article-body .world-content-section,
+.post-body .world-content-panel,
+.world-standalone .menu-article-body .world-content-panel,
+.post-body .note.note,
+.world-standalone .menu-article-body .note.note,
+.post-body .md-note,
+.world-standalone .menu-article-body .md-note {
+  --quote-accent: var(--prose-accent);
 }
 .post-body .world-content-section,
 .world-standalone .menu-article-body .world-content-section,
@@ -8591,10 +8589,10 @@ body:has(.world-home) .sidebar-tag-heading > a {
 .world-standalone .menu-article-body blockquote {
   padding: 22px 24px;
   margin: 26px 0;
-  border: 1px solid color-mix(in srgb, var(--prose-accent) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--quote-accent) 20%, transparent);
   border-radius: 6px;
-  color: color-mix(in srgb, var(--prose-accent) 65%, var(--world-ink));
-  background: color-mix(in srgb, var(--prose-accent) 7%, transparent);
+  color: color-mix(in srgb, var(--quote-accent) 65%, var(--world-ink));
+  background: color-mix(in srgb, var(--quote-accent) 7%, transparent);
   font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
   font-size: 1.02em;
   line-height: 2;
@@ -8609,7 +8607,6 @@ body:has(.world-home) .sidebar-tag-heading > a {
 .world-standalone .menu-article-body blockquote .world-paragraph-line {
   text-align: center;
   text-indent: 0;
-  padding-inline: 0;
 }
 .post-body .reading-prose blockquote.world-emphasis-quote p,
 .post-body .world-reading-guide blockquote p,
@@ -9321,11 +9318,8 @@ html.atlas-reading .reading-document .post-header .world-reading-stats {
   background: var(--world-gold-wash);
 }
 @media (max-width: 991px) {
-  .main .reading-document .post-header:has(+ .folder-navigation) {
+  .main .reading-document .post-header:has(+ nav.content-directory) {
     margin-bottom: 0 !important;
-  }
-  .main .reading-document .post-header + .folder-navigation {
-    margin-top: 0;
   }
 }
 .reading-document .post-footer .post-copyright ul {
@@ -9482,7 +9476,7 @@ html.atlas-reading .reading-document .post-header .world-reading-stats {
 .reading-document .post-header .post-meta-container .world-meta,
 .reading-document .post-header .post-meta-container .world-reading-stats {
   padding: 0;
-  margin: 10px 0 0;
+  margin: 6px 0 0;
   line-height: 1.8;
 }
 .reading-document .post-header .post-meta-container .world-reading-stats {
@@ -9508,8 +9502,23 @@ html.atlas-reading .reading-document .post-header .world-reading-stats {
 }
 .reading-document .post-header .reading-kicker {
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
   line-height: 1.55;
+}
+.reading-document .post-header:has(+ .folder-navigation):not(:has(.world-meta-author)):not(:has(.post-description)) {
+  display: flex;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  justify-content: flex-start;
+  align-items: baseline;
+  column-gap: 16px;
+}
+.reading-document .post-header:has(+ .folder-navigation):not(:has(.world-meta-author)):not(:has(.post-description)) .reading-kicker {
+  flex-basis: 100%;
+}
+.reading-document .post-header:has(+ .folder-navigation):not(:has(.world-meta-author)):not(:has(.post-description)) .post-title {
+  margin-right: auto;
 }
 .reading-document:is([data-reading-style='story'],
 [data-reading-style='poetry'],
@@ -9580,6 +9589,9 @@ html.atlas-reading .reading-document .post-header .world-reading-stats {
 .content-directory .folder-article-link[aria-current] {
   border-color: var(--directory-accent);
   color: var(--directory-accent);
+}
+.content-directory span.folder-article-link[aria-current] {
+  cursor: default;
 }
 .post-body .reading-prose {
   line-break: strict;
